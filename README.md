@@ -195,6 +195,10 @@ These work while the widget is open. The key that opens it, or translates the se
 
 ## Changelog
 
+### 6.3.1
+
+- Fixed: on a panel, outside the system tray, the icon no longer stretches along the panel. It stays square, on horizontal and vertical panels, and sharp at any size (issue 12, thanks to gldio).
+
 ### 6.3.0
 
 - New: the global shortcut opens the widget with the cursor in the input, to type a text without the mouse. Press it twice to translate the selection. **General** > **Global shortcut** swaps the two, for those who want the selection on a single press (idea from MurzNN, PR 11).
