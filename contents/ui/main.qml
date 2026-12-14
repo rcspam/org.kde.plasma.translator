@@ -9,7 +9,6 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.plasma5support as Plasma5Support
 import org.kde.kirigami as Kirigami
-import Qt5Compat.GraphicalEffects
 import ".."
 import "servers/servers.js" as Servers
 import "shell.js" as Shell
@@ -711,20 +710,23 @@ PlasmoidItem {
 
     compactRepresentation: MouseArea {
         id: compRoot
+        // Stay square in a panel: the side across the panel follows its thickness
+        readonly property bool inHorizontalPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
+        readonly property bool inVerticalPanel: Plasmoid.formFactor === PlasmaCore.Types.Vertical
+        Layout.minimumWidth: inHorizontalPanel ? height : Kirigami.Units.iconSizes.small
+        Layout.maximumWidth: inHorizontalPanel ? height : -1
+        Layout.minimumHeight: inVerticalPanel ? width : Kirigami.Units.iconSizes.small
+        Layout.maximumHeight: inVerticalPanel ? width : -1
         onClicked: root.expanded = !root.expanded
         hoverEnabled: true
 
-        Image {
-            id: iconImage
+        // Monochrome SVG drawn as a mask: theme color, sharp at any size
+        Kirigami.Icon {
             anchors.fill: parent
             source: Qt.resolvedUrl("../images/icon.svg")
-            sourceSize: Qt.size(48, 48)
-            visible: false
-        }
-        ColorOverlay {
-            anchors.fill: iconImage
-            source: iconImage
+            isMask: true
             color: Kirigami.Theme.textColor
+            active: compRoot.containsMouse
         }
     }
 
